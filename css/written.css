@@ -1,6 +1,25 @@
 /* 전기기능사 필기 이론 강의 · 모의고사 (written.js 전용) */
+/* 모든 화면 상단 고정 대문 바 (본문이 가려지지 않게 높이만큼 여백 확보) */
+body { padding-top: 50px; }
+#workScreen { height: calc(100dvh - 50px); }
+#wHomeBar {
+  position: fixed; top: 0; left: 0; right: 0; height: 50px; z-index: 46;
+  display: flex; align-items: center; gap: 12px; padding: 0 14px;
+  background: rgba(247, 241, 229, .96); backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--line);
+}
+#wHomeBtn {
+  border: 1.5px solid transparent; border-radius: 999px; padding: 7px 16px;
+  background: linear-gradient(135deg, var(--coral), var(--amber));
+  color: #fff; font-weight: 800; font-size: .95rem; box-shadow: var(--shadow-sm);
+  white-space: nowrap; cursor: pointer;
+}
+#wHomeBtn:hover { transform: translateY(-1px); }
+.w-home-label { color: var(--ink-soft); font-weight: 700; font-size: .9rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 560px) { .w-home-label { display: none; } }
 #wTabs {
-  position: sticky; top: 0; z-index: 45;
+  position: sticky; top: 50px; z-index: 45;
   display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
   padding: 10px 14px;
   background: rgba(247, 241, 229, .92); backdrop-filter: blur(8px);
@@ -112,7 +131,7 @@
 }
 .w-done-btn[disabled] { background: #cfd8d2; box-shadow: none; cursor: default; }
 .w-exam-head {
-  position: sticky; top: 54px; z-index: 44;
+  position: sticky; top: 104px; z-index: 44;
   display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
   background: rgba(255, 253, 248, .95); backdrop-filter: blur(8px);
   border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 18px; margin-bottom: 18px;
@@ -136,7 +155,7 @@
 .w-subject-title i { width: 14px; height: 14px; border-radius: 4px; background: var(--wc, var(--coral)); display: inline-block; }
 .w-question {
   background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
-  padding: 18px 20px; margin-bottom: 14px; scroll-margin-top: 140px;
+  padding: 18px 20px; margin-bottom: 14px; scroll-margin-top: 190px;
 }
 .w-question .q-head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 12px; }
 .w-question .q-num { font-weight: 800; color: var(--wc, var(--coral-deep)); white-space: nowrap; }
@@ -159,7 +178,7 @@
   #writtenScreen { padding: 20px 14px 44px; }
   .w-lecture-head { grid-template-columns: 1fr; }
   .w-slider .s-row { grid-template-columns: 104px 1fr 76px; gap: 8px; }
-  .w-exam-head { top: 96px; }
+  .w-exam-head { top: 146px; }
   #wTabs button { padding: 8px 12px; font-size: .92rem; }
 }
 
@@ -248,7 +267,7 @@
 .paper-subject { column-span: all; margin: 26px 0 14px; padding: 8px 14px; background: #fdf3e0;
   border-left: 6px solid var(--wc); font-size: 1.12rem; }
 .paper-subject small { color: var(--ink-soft); font-weight: 600; }
-.paper-q { break-inside: avoid; margin-bottom: 22px; scroll-margin-top: 130px; }
+.paper-q { break-inside: avoid; margin-bottom: 22px; scroll-margin-top: 180px; }
 .paper-q-text { margin: 0 0 8px; line-height: 1.7; font-weight: 600; word-break: keep-all; }
 .paper-opts { display: grid; gap: 4px; }
 .paper-opt {
@@ -266,7 +285,7 @@
 .paper-result .r-actions button { border: 1.5px solid var(--ink); background: #fff; border-radius: 999px; padding: 8px 20px; font-weight: 800; }
 .paper-result .r-actions button.on { background: var(--ink); color: #fff; }
 .omr {
-  position: sticky; top: 66px; background: #fffdf8; border: 2px solid #b9c8dd;
+  position: sticky; top: 116px; background: #fffdf8; border: 2px solid #b9c8dd;
   border-radius: 12px; padding: 16px 14px; box-shadow: var(--shadow-sm);
 }
 .omr-head { text-align: center; font-weight: 800; letter-spacing: .6em; color: #2c4a73; font-size: 1.05rem; }

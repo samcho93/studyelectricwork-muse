@@ -997,6 +997,24 @@ tabs.innerHTML =
   '<button data-wtab="exam">필기 모의고사 20회</button>';
 mapScreen.parentNode.insertBefore(tabs, mapScreen);
 
+/* 모든 화면 상단 고정: 첫 대문(실기/이론/모의고사 선택)으로 돌아가기 */
+const homeBar = document.createElement('div');
+homeBar.id = 'wHomeBar';
+homeBar.innerHTML =
+  '<button id="wHomeBtn" type="button" title="첫 대문 페이지로 돌아가기">⌂ 대문으로</button>' +
+  '<span class="w-home-label">전기기능사 · 실기 3D / 필기 이론 / 필기 모의고사</span>';
+document.body.insertBefore(homeBar, document.body.firstChild);
+homeBar.querySelector('#wHomeBtn').addEventListener('click', goHome);
+
+function goHome() {
+  if (examState && !examState.submitted && examState.answers.some(a => a >= 0) &&
+      !confirm('응시 중인 답안은 그대로 남아 있고 타이머도 계속 갑니다.\n' +
+        '대문으로 돌아갔다가 모의고사 탭을 다시 누르면 이어서 풀 수 있습니다. 돌아갈까요?')) return;
+  delete workScreen.dataset.wasOpen;
+  workScreen.classList.add('hidden');
+  setMode('practical');
+}
+
 const screen = document.createElement('section');
 screen.id = 'writtenScreen';
 screen.className = 'hidden';
@@ -1014,8 +1032,14 @@ function setMode(next) {
   mapScreen.classList.toggle('hidden', !practical);
   if (!practical) workScreen.classList.add('hidden');
   else if (!workScreen.dataset.wasOpen) workScreen.classList.add('hidden');
-  if (next === 'lecture') renderBookHome();
-  if (next === 'exam') renderExamList();
+  if (next === 'lecture') {
+    if (bookState && bookState.si >= 0) renderBookPage(); else renderBookHome();
+  }
+  if (next === 'exam') {
+    /* 응시 중 대문에 다녀와도 답안·타이머를 이어서 보여준다 */
+    if (examState && !examState.submitted) { renderExam(); tickTimer(); }
+    else renderExamList();
+  }
   window.scrollTo({ top: 0 });
 }
 tabs.addEventListener('click', e => {
